@@ -1,36 +1,31 @@
 <template>
-  <aside class="sidebar">
-    <NuxtLink class="brand" to="/dashboard" aria-label="BNCC Monitoring">
-      <span class="brand-mark">BN</span>
-      <span>
-        <strong>BNCC</strong>
-        <small>Monitoring</small>
-      </span>
+  <aside class="sidebar" :class="{ 'mobile-open': mobileOpen }">
+    <NuxtLink class="brand" to="/dashboard" aria-label="BNCC Monitoring" @click="emit('close')">
+      <strong>APLIKASINYA DPI</strong>
     </NuxtLink>
 
     <nav class="navigation" aria-label="Navigasi utama">
-      <p class="nav-label">Menu</p>
-      <NuxtLink to="/dashboard" class="nav-item">
+      <NuxtLink to="/dashboard" class="nav-item" aria-label="Dashboard" title="Dashboard" @click="emit('close')">
         <span class="nav-icon">⌂</span>
         <span>Dashboard</span>
       </NuxtLink>
-      <NuxtLink v-if="canViewProjects" to="/projects" class="nav-item">
+      <NuxtLink v-if="canViewProjects" to="/projects" class="nav-item" aria-label="Program Kerja" title="Program Kerja" @click="emit('close')">
         <span class="nav-icon">▦</span>
         <span>Program Kerja</span>
       </NuxtLink>
-      <NuxtLink v-if="canViewUpdates" to="/updates" class="nav-item">
+      <NuxtLink v-if="canViewUpdates" to="/updates" class="nav-item" aria-label="Progress" title="Progress" @click="emit('close')">
         <span class="nav-icon">↻</span>
         <span>Progress</span>
       </NuxtLink>
-      <NuxtLink v-if="canViewBudget" to="/budget" class="nav-item">
+      <NuxtLink v-if="canViewBudget" to="/budget" class="nav-item" aria-label="Anggaran" title="Anggaran" @click="emit('close')">
         <span class="nav-icon">Rp</span>
         <span>Anggaran</span>
       </NuxtLink>
-      <NuxtLink v-if="canViewDocuments" to="/documents" class="nav-item">
+      <!-- <NuxtLink v-if="canViewDocuments" to="/documents" class="nav-item" aria-label="Dokumen" title="Dokumen" @click="emit('close')">
         <span class="nav-icon">▤</span>
         <span>Dokumen</span>
-      </NuxtLink>
-      <NuxtLink v-if="canManageUsers" to="/users" class="nav-item">
+      </NuxtLink> -->
+      <NuxtLink v-if="canManageUsers" to="/users" class="nav-item" aria-label="Pengguna" title="Pengguna" @click="emit('close')">
         <span class="nav-icon">♙</span>
         <span>Pengguna</span>
       </NuxtLink>
@@ -44,7 +39,7 @@
           <small>{{ user.role }}</small>
         </div>
       </div>
-      <button type="button" class="logout-button" @click="logout">
+      <button type="button" class="logout-button" aria-label="Keluar" title="Keluar" @click="signOut">
         <span class="logout-icon">↪</span>
         <span>Keluar</span>
       </button>
@@ -53,7 +48,15 @@
 </template>
 
 <script setup lang="ts">
+defineProps<{ mobileOpen: boolean }>()
+const emit = defineEmits<{ close: [] }>()
+
 const { user, logout } = useAuth()
+
+const signOut = () => {
+  emit('close')
+  logout()
+}
 
 const initials = computed(() =>
   user.value?.name
@@ -193,15 +196,16 @@ const canManageUsers = computed(() => user.value?.role === 'DPI')
 .logout-button:hover { background: #fee2e2; }
 .logout-icon { width: 28px; text-align: center; font-size: 1rem; }
 @media (max-width: 780px) {
-  .sidebar { width: 78px; padding-inline: .65rem; }
-  .brand { justify-content: center; }
-  .brand > span:last-child, .nav-label, .nav-item > span:last-child, .user-info, .logout-button > span:last-child { display: none; }
-  .navigation { justify-items: center; }
-  .nav-item { width: 44px; justify-content: center; padding: 0; }
-  .nav-icon { background: transparent; }
-  .sidebar-footer { justify-items: center; }
-  .user-card { padding: 0; }
-  .logout-button { width: 44px; justify-content: center; padding: 0; }
-  .logout-icon { width: auto; }
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform .2s ease;
+    box-shadow: 0 0 24px rgba(15, 23, 42, .12);
+  }
+
+  .sidebar.mobile-open { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar { transition: none; }
 }
 </style>

@@ -41,6 +41,13 @@ export interface ProjectDocument {
   submittedBy?: string
 }
 
+export interface BudgetRecord {
+  projectId: string
+  actualSpending: number
+  updatedAt: string
+  updatedBy: string
+}
+
 export interface User {
   id: string
   name: string

@@ -124,7 +124,9 @@ const remainingTime = computed(() => {
           <div><dt>Tanggal mulai</dt><dd>{{ formatDate(project.startDate) }}</dd></div>
           <div><dt>Deadline</dt><dd>{{ formatDate(project.deadline) }}</dd></div>
           <div><dt>Sisa waktu</dt><dd>{{ remainingTime }}</dd></div>
-          <div><dt>Anggaran rencana</dt><dd>{{ formatCurrency(project.plannedBudget) }}</dd></div>
+          <div v-if="['DPI', 'Bendahara'].includes(user?.role ?? '')">
+            <dt>Anggaran rencana</dt><dd>{{ formatCurrency(project.plannedBudget) }}</dd>
+          </div>
         </dl>
       </article>
     </div>
@@ -159,7 +161,7 @@ const remainingTime = computed(() => {
 <style scoped>
 .title-row { display:flex; justify-content:space-between; gap:1rem; align-items:start; }
 .breadcrumb { color:#64748b; margin-bottom:.25rem; }
-.actions { display:flex; gap:.5rem; }
+.actions { display:flex; flex-wrap:wrap; gap:.5rem; }
 .actions button { border:0; border-radius:.5rem; background:#2563eb; color:white; padding:.65rem .85rem; cursor:pointer; }
 .actions .archive { background:#fee2e2; color:#b91c1c; }
 .detail-grid { display:grid; grid-template-columns:1fr 280px; gap:1rem; margin-top:1rem; }
@@ -173,7 +175,7 @@ const remainingTime = computed(() => {
 .target-label { margin:.4rem 0 0; color:#64748b; font-size:.85rem; }
 .timeline-warning { margin:.5rem 0 0; color:#b45309; font-size:.85rem; }
 dl { display:grid; gap:.75rem; }
-dl div { display:grid; grid-template-columns:150px 1fr; }
+dl div { display:grid; grid-template-columns:150px minmax(0, 1fr); gap:.5rem; }
 dt { color:#64748b; } dd { margin:0; font-weight:600; }
 .history { margin-top:1.5rem; }
 .history-card { margin-bottom:.65rem; padding:1rem; border:1px solid #e5e7eb; border-radius:.75rem; background:white; }
@@ -182,5 +184,12 @@ dt { color:#64748b; } dd { margin:0; font-weight:600; }
 .history-card small { display:block; margin-top:.35rem; }
 .history-card p { margin:.6rem 0 0; }
 .empty-history { color:#64748b; }
-@media (max-width:700px) { .title-row { flex-direction:column; } .detail-grid { grid-template-columns:1fr; } dl div { grid-template-columns:130px 1fr; } }
+@media (max-width:700px) {
+  .title-row { flex-direction:column; }
+  .detail-grid { grid-template-columns:1fr; }
+  .card { padding:1rem; }
+  dl div { grid-template-columns:minmax(0, 130px) minmax(0, 1fr); }
+  dd { overflow-wrap:anywhere; }
+  .history-heading { align-items:flex-start; flex-direction:column; gap:.3rem; }
+}
 </style>

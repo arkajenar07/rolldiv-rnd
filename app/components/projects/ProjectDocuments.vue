@@ -179,14 +179,14 @@ const download = async (document: ProjectDocument) => {
 .status.pending { background:#f1f5f9; color:#64748b; }
 .status.submitted { background:#dcfce7; color:#15803d; }
 .submission-meta { display:grid; gap:.2rem; text-align:right; color:#64748b; font-size:.8rem; }
-.document-source { display:flex; flex-wrap:wrap; gap:.8rem; }
+.document-source { display:flex; min-width:0; flex-wrap:wrap; gap:.8rem; overflow-wrap:anywhere; }
 .document-source a, .document-link { color:#2563eb; font-weight:700; }
 .document-link { padding:0; border:0; background:transparent; font:inherit; cursor:pointer; }
 .submission-form { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; border-top:1px solid #eef2f7; padding-top:.85rem; }
 .submission-form label { display:grid; gap:.35rem; font-weight:600; }
 .submission-form label small { color:#64748b; font-weight:400; }
 .submission-form input { width:100%; min-width:0; border:1px solid #d1d5db; border-radius:.5rem; padding:.6rem; font:inherit; }
-.submission-form button { justify-self:start; border:0; border-radius:.5rem; background:#2563eb; color:white; padding:.6rem .85rem; font-weight:700; cursor:pointer; }
+.submission-form button { min-height:44px; justify-self:start; border:0; border-radius:.5rem; background:#2563eb; color:white; padding:.6rem .85rem; font-weight:700; cursor:pointer; }
 .submission-form button:disabled { opacity:.6; cursor:wait; }
 .error { grid-column:1 / -1; margin:0; color:#b91c1c; }
 @media (max-width:700px) { .submission-form { grid-template-columns:1fr; } .document-heading { flex-direction:column; } .submission-meta { text-align:left; } }

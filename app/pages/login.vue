@@ -68,4 +68,8 @@ button { border: 0; background: #2563eb; color: white; font-weight: 700; cursor:
 .error { margin: 0; color: #dc2626; }
 details { display: grid; gap: .25rem; color: #64748b; }
 details small { display: block; }
+@media (max-width:480px) {
+  .login-card { padding:1.25rem; }
+  h1 { font-size:1.5rem; }
+}
 </style>

@@ -65,5 +65,5 @@ h2 { margin:0; }
 label { display:grid; gap:.35rem; font-weight:600; }
 label span { color:#64748b; font-weight:400; }
 input, select, textarea { width:100%; border:1px solid #d1d5db; border-radius:.5rem; padding:.65rem; font:inherit; }
-button { justify-self:start; border:0; border-radius:.5rem; background:#2563eb; color:white; padding:.7rem 1rem; font-weight:700; cursor:pointer; }
+button { min-height:44px; justify-self:start; border:0; border-radius:.5rem; background:#2563eb; color:white; padding:.7rem 1rem; font-weight:700; cursor:pointer; }
 </style>

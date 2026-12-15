@@ -62,7 +62,7 @@ const submit = () => {
 .full { grid-column:1 / -1; }
 label { font-weight:600; }
 input, textarea, select { width:100%; border:1px solid #d1d5db; border-radius:.5rem; padding:.7rem; font:inherit; }
-.submit { grid-column:1 / -1; width:max-content; border:0; border-radius:.5rem; background:#2563eb; color:white; font-weight:700; padding:.7rem 1rem; }
+.submit { grid-column:1 / -1; width:max-content; max-width:100%; border:0; border-radius:.5rem; background:#2563eb; color:white; font-weight:700; padding:.7rem 1rem; }
 .date-error { grid-column:1 / -1; margin:0; color:#b91c1c; }
 @media (max-width:700px) { .project-form { grid-template-columns:1fr; } .full { grid-column:auto; } }
 </style>
